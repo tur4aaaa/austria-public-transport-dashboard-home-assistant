@@ -1,6 +1,7 @@
 import { LitElement, html, css, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import type { CardConfig, HomeAssistant } from "./types";
+import type { CardConfig, Departure, HomeAssistant } from "./types";
+
 
 @customElement("austria-public-transport-card")
 export class AustriaPublicTransportCard extends LitElement {
@@ -43,12 +44,17 @@ export class AustriaPublicTransportCard extends LitElement {
     .content {
       padding: 0 16px 16px;
     }
-    pre {
-      font-size: 12px;
-      overflow-x: auto;
-      background: var(--secondary-background-color);
-      padding: 8px;
-      border-radius: 4px;
+    pre .row {
+      display: flex;
+      gap: 12px;
+      padding: 6px 0;
+    }
+    .line {
+      min-width: 36px;
+      font-weight: bold;
+    }
+    .direction {
+      flex: 1;
     }
   `;
     }

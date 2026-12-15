@@ -13,3 +13,14 @@ export interface CardConfig{
     entity:string;
     title?:string;
 }
+
+export interface Departure {
+    line: string;
+    direction: string;
+    platform: string | null;
+    countdown: number | null;
+    time_planned: string | null;
+    time_real: string | null;
+    barrier_free: boolean;
+}
+
