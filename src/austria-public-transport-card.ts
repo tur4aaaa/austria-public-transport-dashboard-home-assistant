@@ -32,19 +32,38 @@ export class AustriaPublicTransportCard extends LitElement {
       </ha-card>`;
     }
 
+    if (stateObj.state === "unavailable") {
+      return html`<ha-card .header=${title}>
+        <div class="content">Sensor is unavailable</div>
+      </ha-card>`;
+    }
+
+
+    const raw = stateObj.attributes.departures;
+    const departures: Departure[] = Array.isArray(raw) ? raw : [];
     return html`<ha-card .header=${title}>
       <div class="content">
-        <div><b>State:</b> ${stateObj.state}</div>
-        <pre>${JSON.stringify(stateObj.attributes, null, 2)}</pre>
+        ${departures.length === 0
+          ? html`<div>No departures</div>`
+          : departures.map((dep) => this.renderRow(dep))}
       </div>
     </ha-card>`;
   }
+
+private renderRow(dep:Departure) {
+    const minutes = dep.countdown == null ? "-" : `${dep.countdown} min`;
+  return html`<div class="row">
+    <span class="line">${dep.line}</span>
+    <span class="direction">${dep.direction}</span>
+    <span class="countdown">${minutes}</span>
+  </div>`;
+}
 
   static styles = css`
     .content {
       padding: 0 16px 16px;
     }
-    pre .row {
+    .row {
       display: flex;
       gap: 12px;
       padding: 6px 0;

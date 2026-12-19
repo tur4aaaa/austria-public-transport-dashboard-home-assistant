@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<body style="max-width: 400px; font-family: sans-serif">
+<script type="module">
+  import "./dist/austria-public-transport-card.js";
+
+  const card = document.createElement("austria-public-transport-card");
+
+  card.setConfig({ type: "custom:austria-public-transport-card", entity: "sensor.demo" });
+
+  card.hass = {
+    states: {
+      "sensor.demo": {
+        entity_id: "sensor.demo",
+        state: "0",
+        attributes: {
+            departures: [
+                { line: "U1", direction: "Leopoldau", countdown: 0 },
+                { line: "13A", direction: "Hauptbahnhof", countdown: 4 },
+                { line: "D", direction: "Nussdorf", countdown: null },
+          ],
+        },
+      },
+    },
+  };
+
+  document.body.append(card);
+</script>
